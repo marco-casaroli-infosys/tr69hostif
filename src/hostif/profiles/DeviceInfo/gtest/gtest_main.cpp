@@ -79,6 +79,9 @@ extern "C"
 #include <sys/sysinfo.h>
 #include <cerrno>
 #include <stdexcept>
+#include <iterator>
+#include <vector>
+#define TEST_SIGNEDLAB_SHADOW_FILE "/tmp/signedlab-shadow"
 #define TEST_SECURE_DEBUG_STATE_FILE "/tmp/enable_secure_dbg"
 #define TEST_RFC_DBG_SERVICES "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Identity.DbgServices.Enable"
 #define TEST_RFC_DEVICE_TYPE "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Identity.DeviceType"
@@ -571,6 +574,41 @@ static std::string readSecureDebugStateFile()
     return std::string(value);
 }
 
+static bool writeSignedLabShadowFile(const std::string &contents)
+{
+    std::ofstream file(TEST_SIGNEDLAB_SHADOW_FILE, std::ios::out | std::ios::trunc | std::ios::binary);
+    if (!file.is_open())
+    {
+        return false;
+    }
+    file.write(contents.data(), contents.size());
+    return file.good();
+}
+
+static std::string readSignedLabShadowFile()
+{
+    std::ifstream file(TEST_SIGNEDLAB_SHADOW_FILE, std::ios::in | std::ios::binary);
+    return std::string(std::istreambuf_iterator<char>(file), std::istreambuf_iterator<char>());
+}
+
+static HOSTIF_MsgData_t makeSecureUnlockParam(const std::string &value, HostIf_ParamType_t type = hostIf_StringType)
+{
+    HOSTIF_MsgData_t param = {};
+    param.reqType = HOSTIF_SET;
+    strncpy(param.paramName, SECURE_UNLOCK_SSH_PASSWORD, TR69HOSTIFMGR_MAX_PARAM_LEN - 1);
+    strncpy(param.paramValue, value.c_str(), sizeof(param.paramValue) - 1);
+    param.paramtype = type;
+    param.paramLen = strlen(param.paramValue);
+    param.requestor = HOSTIF_SRC_RFC;
+    param.bsUpdate = HOSTIF_NONE;
+    return param;
+}
+
+static std::string syntacticallyValidSha512CryptHash()
+{
+    return "$6$salt$" + std::string(86, 'a');
+}
+
 static void setSecureDebugRFCValues(bool dbgServicesEnabled, const char *deviceType)
 {
     XRFCStore *rfcStore = XRFCStore::getInstance();
@@ -1016,6 +1054,87 @@ TEST(requestHandlerTest, getHandler)
     {
         RDK_LOG(RDK_LOG_ERROR, LOG_TR69HOSTIF,"[%s:%s] Exiting.. Failed to parse JSON Message \n", __FUNCTION__, __FILE__);
     }
+}
+
+static void resetDebugToolDefaultFiles()
+{
+    std::remove("/tmp/.rdm_debug_tool_install_path");
+    std::remove("/tmp/.rdm_debug_tool_expiry_value");
+}
+
+TEST(deviceInfoTest, get_xRDKDownloadManager_PackageInstallPath_DefaultValue)
+{
+    resetDebugToolDefaultFiles();
+    HOSTIF_MsgData_t msgData = {0};
+    int instanceNumber = 0;
+    hostIf_DeviceInfo *pIface = hostIf_DeviceInfo::getInstance(instanceNumber);
+    ASSERT_NE(pIface, nullptr);
+
+    EXPECT_EQ(pIface->get_xRDKDownloadManager_PackageInstallPath(&msgData), OK);
+    EXPECT_STREQ(msgData.paramValue, "/run/tools");
+    EXPECT_EQ(msgData.faultCode, fcNoFault);
+}
+
+TEST(deviceInfoTest, set_get_xRDKDownloadManager_PackageInstallPath_RoundTrip)
+{
+    resetDebugToolDefaultFiles();
+    HOSTIF_MsgData_t msgData = {0};
+    int instanceNumber = 0;
+    hostIf_DeviceInfo *pIface = hostIf_DeviceInfo::getInstance(instanceNumber);
+    ASSERT_NE(pIface, nullptr);
+
+    strncpy(msgData.paramValue, "/tmp", TR69HOSTIFMGR_MAX_PARAM_LEN - 1);
+    msgData.paramLen = strlen(msgData.paramValue);
+    EXPECT_EQ(pIface->set_xRDKDownloadManager_PackageInstallPath(&msgData), OK);
+
+    memset(&msgData, 0, sizeof(msgData));
+    EXPECT_EQ(pIface->get_xRDKDownloadManager_PackageInstallPath(&msgData), OK);
+    EXPECT_STREQ(msgData.paramValue, "/tmp");
+    EXPECT_EQ(msgData.faultCode, fcNoFault);
+}
+
+TEST(deviceInfoTest, get_xRDKDownloadManager_PackageExpiryTime_DefaultValue)
+{
+    resetDebugToolDefaultFiles();
+    HOSTIF_MsgData_t msgData = {0};
+    int instanceNumber = 0;
+    hostIf_DeviceInfo *pIface = hostIf_DeviceInfo::getInstance(instanceNumber);
+    ASSERT_NE(pIface, nullptr);
+
+    EXPECT_EQ(pIface->get_xRDKDownloadManager_PackageExpiryTime(&msgData), OK);
+    EXPECT_EQ(get_uint(msgData.paramValue), 3600U);
+    EXPECT_EQ(msgData.faultCode, fcNoFault);
+}
+
+TEST(deviceInfoTest, set_get_xRDKDownloadManager_PackageExpiryTime_RoundTrip)
+{
+    resetDebugToolDefaultFiles();
+    HOSTIF_MsgData_t msgData = {0};
+    int instanceNumber = 0;
+    hostIf_DeviceInfo *pIface = hostIf_DeviceInfo::getInstance(instanceNumber);
+    ASSERT_NE(pIface, nullptr);
+
+    msgData.paramtype = hostIf_UnsignedIntType;
+    put_uint(msgData.paramValue, 1800U);
+    EXPECT_EQ(pIface->set_xRDKDownloadManager_PackageExpiryTime(&msgData), OK);
+
+    memset(&msgData, 0, sizeof(msgData));
+    EXPECT_EQ(pIface->get_xRDKDownloadManager_PackageExpiryTime(&msgData), OK);
+    EXPECT_EQ(get_uint(msgData.paramValue), 1800U);
+    EXPECT_EQ(msgData.faultCode, fcNoFault);
+}
+
+TEST(deviceInfoTest, set_xRDKDownloadManager_PackageExpiryTime_InvalidValue)
+{
+    resetDebugToolDefaultFiles();
+    HOSTIF_MsgData_t msgData = {0};
+    int instanceNumber = 0;
+    hostIf_DeviceInfo *pIface = hostIf_DeviceInfo::getInstance(instanceNumber);
+    ASSERT_NE(pIface, nullptr);
+
+    msgData.paramtype = hostIf_StringType;
+    strncpy(msgData.paramValue, "abc", TR69HOSTIFMGR_MAX_PARAM_LEN - 1);
+    EXPECT_EQ(pIface->set_xRDKDownloadManager_PackageExpiryTime(&msgData), NOK);
 }
 
 TEST(deviceInfoTest, getDescription) {
@@ -2859,6 +2978,206 @@ TEST(deviceTest, SecureDebugState_DeviceTypeDispatch)
     EXPECT_EQ(readSecureDebugStateFile(), "1");
 
     removeSecureDebugStateFile();
+}
+
+TEST(deviceTest, SecureUnlock_ValidHashUpdatesShadowAndRFC)
+{
+    const std::string original =
+        "root:$6$root$" + std::string(86, 'b') + ":19000:0:99999:7:::\n" +
+        "rdk_user:old-hash:19000:0:99999:7:::\n" +
+        "other:unchanged:19000:0:99999:7:::\n";
+    const std::string hash = syntacticallyValidSha512CryptHash();
+    ASSERT_TRUE(writeSignedLabShadowFile(original));
+
+    HOSTIF_MsgData_t param = makeSecureUnlockParam(hash);
+    hostIf_DeviceInfo *pIface = hostIf_DeviceInfo::getInstance(0);
+    ASSERT_NE(pIface, nullptr);
+    EXPECT_EQ(pIface->set_xRDKCentralComRFC(&param), OK);
+    EXPECT_EQ(param.paramLen, 0);
+    EXPECT_EQ(param.paramValue[0], '\0');
+
+    const std::string expected =
+        "root:$6$root$" + std::string(86, 'b') + ":19000:0:99999:7:::\n" +
+        "rdk_user:" + hash + ":19000:0:99999:7:::\n" +
+        "other:unchanged:19000:0:99999:7:::\n";
+    EXPECT_EQ(readSignedLabShadowFile(), expected);
+
+    const std::string changedShadow =
+        "root:$6$root$" + std::string(86, 'b') + ":19000:0:99999:7:::\n" +
+        "rdk_user:shadow-only-value:19000:0:99999:7:::\n" +
+        "other:unchanged:19000:0:99999:7:::\n";
+    ASSERT_TRUE(writeSignedLabShadowFile(changedShadow));
+    HOSTIF_MsgData_t getParam = makeSecureUnlockParam("");
+    getParam.reqType = HOSTIF_GET;
+    EXPECT_EQ(pIface->get_xRDKCentralComRFC(&getParam), OK);
+    EXPECT_STREQ(getParam.paramValue, hash.c_str());
+
+    std::remove(TEST_SIGNEDLAB_SHADOW_FILE);
+}
+
+TEST(deviceTest, SecureUnlock_ResetPassword)
+{
+    const std::string original =
+        "rdk_user:old-hash:19000:0:99999:7:::\n"
+        "other:unchanged:19000:0:99999:7:::\n";
+    ASSERT_TRUE(writeSignedLabShadowFile(original));
+
+    HOSTIF_MsgData_t param = makeSecureUnlockParam("*");
+    hostIf_DeviceInfo *pIface = hostIf_DeviceInfo::getInstance(0);
+    ASSERT_NE(pIface, nullptr);
+    EXPECT_EQ(pIface->set_xRDKCentralComRFC(&param), OK);
+    EXPECT_EQ(readSignedLabShadowFile(),
+              "rdk_user:*:19000:0:99999:7:::\n"
+              "other:unchanged:19000:0:99999:7:::\n");
+    EXPECT_EQ(param.paramLen, 0);
+    EXPECT_EQ(param.paramValue[0], '\0');
+
+    HOSTIF_MsgData_t getParam = makeSecureUnlockParam("");
+    getParam.reqType = HOSTIF_GET;
+    EXPECT_EQ(pIface->get_xRDKCentralComRFC(&getParam), OK);
+    EXPECT_STREQ(getParam.paramValue, "*");
+
+    std::remove(TEST_SIGNEDLAB_SHADOW_FILE);
+}
+
+TEST(deviceTest, SecureUnlock_InvalidHashesDoNotModifyShadow)
+{
+    const std::string original = "rdk_user:old-hash:19000:0:99999:7:::\n";
+    XRFCStore *rfcStore = XRFCStore::getInstance();
+    ASSERT_NE(rfcStore, nullptr);
+    HOSTIF_MsgData_t storedParam = makeSecureUnlockParam("previous-rfc-value");
+    ASSERT_EQ(rfcStore->setValue(&storedParam), fcNoFault);
+
+    std::vector<std::string> invalidHashes = {
+        "",
+        "not-a-hash",
+        "$5$salt$" + std::string(86, 'a'),
+        "$6$$" + std::string(86, 'a'),
+        "$6$abcdefghijklmnopq$" + std::string(86, 'a'),
+        "$6$bad*salt$" + std::string(86, 'a'),
+        "$6$salt$" + std::string(85, 'a'),
+        "$6$salt$" + std::string(85, 'a') + "!",
+        "$6$salt$" + std::string(86, 'a') + "$extra"
+    };
+
+    hostIf_DeviceInfo *pIface = hostIf_DeviceInfo::getInstance(0);
+    ASSERT_NE(pIface, nullptr);
+
+    for (const std::string &hash : invalidHashes)
+    {
+        ASSERT_TRUE(writeSignedLabShadowFile(original));
+        HOSTIF_MsgData_t param = makeSecureUnlockParam(hash);
+
+        EXPECT_EQ(pIface->set_xRDKCentralComRFCSecureUnlockSSHPassword(&param), NOK) << hash;
+        EXPECT_EQ(param.faultCode, fcInvalidParameterValue) << hash;
+        EXPECT_EQ(readSignedLabShadowFile(), original) << hash;
+
+        HOSTIF_MsgData_t getParam = makeSecureUnlockParam("");
+        getParam.reqType = HOSTIF_GET;
+        EXPECT_EQ(pIface->get_xRDKCentralComRFC(&getParam), OK) << hash;
+        EXPECT_STREQ(getParam.paramValue, "previous-rfc-value") << hash;
+    }
+
+    ASSERT_TRUE(writeSignedLabShadowFile(original));
+    HOSTIF_MsgData_t unterminatedParam = {};
+    unterminatedParam.reqType = HOSTIF_SET;
+    strncpy(unterminatedParam.paramName, SECURE_UNLOCK_SSH_PASSWORD, TR69HOSTIFMGR_MAX_PARAM_LEN - 1);
+    memset(unterminatedParam.paramValue, 'a', sizeof(unterminatedParam.paramValue));
+    unterminatedParam.paramtype = hostIf_StringType;
+    unterminatedParam.paramLen = sizeof(unterminatedParam.paramValue);
+    unterminatedParam.requestor = HOSTIF_SRC_RFC;
+
+    EXPECT_EQ(pIface->validate_ParamValue(&unterminatedParam), NOK);
+    EXPECT_EQ(pIface->set_xRDKCentralComRFCSecureUnlockSSHPassword(&unterminatedParam), NOK);
+    EXPECT_EQ(unterminatedParam.faultCode, fcInvalidParameterValue);
+    EXPECT_EQ(readSignedLabShadowFile(), original);
+
+    HOSTIF_MsgData_t getParam = makeSecureUnlockParam("");
+    getParam.reqType = HOSTIF_GET;
+    EXPECT_EQ(pIface->get_xRDKCentralComRFC(&getParam), OK);
+    EXPECT_STREQ(getParam.paramValue, "previous-rfc-value");
+
+    std::remove(TEST_SIGNEDLAB_SHADOW_FILE);
+}
+
+TEST(deviceTest, SecureUnlock_NonStringValueIsRejected)
+{
+    const std::string original = "rdk_user:old-hash:19000:0:99999:7:::\n";
+    ASSERT_TRUE(writeSignedLabShadowFile(original));
+
+    HOSTIF_MsgData_t param = makeSecureUnlockParam(syntacticallyValidSha512CryptHash(), hostIf_BooleanType);
+    hostIf_DeviceInfo *pIface = hostIf_DeviceInfo::getInstance(0);
+    ASSERT_NE(pIface, nullptr);
+
+    EXPECT_EQ(pIface->set_xRDKCentralComRFCSecureUnlockSSHPassword(&param), NOK);
+    EXPECT_EQ(param.faultCode, fcInvalidParameterType);
+    EXPECT_EQ(readSignedLabShadowFile(), original);
+
+    std::remove(TEST_SIGNEDLAB_SHADOW_FILE);
+}
+
+TEST(deviceTest, SecureUnlock_InvalidShadowEntriesDoNotModifyFile)
+{
+    const std::vector<std::string> invalidShadowFiles = {
+        "root:hash:19000:0:99999:7:::\n",
+        "rdk_user-malformed\n",
+        "rdk_user:hash\n",
+        "rdk_user:first:19000:0:99999:7:::\nrdk_user:second:19000:0:99999:7:::\n",
+        "",
+        std::string(1048577, 'x')
+    };
+
+    hostIf_DeviceInfo *pIface = hostIf_DeviceInfo::getInstance(0);
+    ASSERT_NE(pIface, nullptr);
+    XRFCStore *rfcStore = XRFCStore::getInstance();
+    ASSERT_NE(rfcStore, nullptr);
+    HOSTIF_MsgData_t storedParam = makeSecureUnlockParam("previous-rfc-value");
+    ASSERT_EQ(rfcStore->setValue(&storedParam), fcNoFault);
+
+    for (const std::string &contents : invalidShadowFiles)
+    {
+        ASSERT_TRUE(writeSignedLabShadowFile(contents));
+        HOSTIF_MsgData_t param = makeSecureUnlockParam(syntacticallyValidSha512CryptHash());
+
+        EXPECT_EQ(pIface->set_xRDKCentralComRFCSecureUnlockSSHPassword(&param), NOK);
+        EXPECT_EQ(param.faultCode, fcInternalError);
+        EXPECT_EQ(readSignedLabShadowFile(), contents);
+
+        HOSTIF_MsgData_t getParam = makeSecureUnlockParam("");
+        getParam.reqType = HOSTIF_GET;
+        EXPECT_EQ(pIface->get_xRDKCentralComRFC(&getParam), OK);
+        EXPECT_STREQ(getParam.paramValue, "previous-rfc-value");
+    }
+
+    std::remove(TEST_SIGNEDLAB_SHADOW_FILE);
+}
+
+TEST(deviceTest, SecureUnlock_MissingShadowFileIsRejected)
+{
+    std::remove(TEST_SIGNEDLAB_SHADOW_FILE);
+    HOSTIF_MsgData_t param = makeSecureUnlockParam(syntacticallyValidSha512CryptHash());
+    hostIf_DeviceInfo *pIface = hostIf_DeviceInfo::getInstance(0);
+    ASSERT_NE(pIface, nullptr);
+
+    EXPECT_EQ(pIface->set_xRDKCentralComRFCSecureUnlockSSHPassword(&param), NOK);
+    EXPECT_EQ(param.faultCode, fcInternalError);
+    EXPECT_FALSE(std::ifstream(TEST_SIGNEDLAB_SHADOW_FILE).good());
+}
+
+TEST(deviceTest, SecureUnlock_AlreadyCurrentHashLeavesFileUnchanged)
+{
+    const std::string hash = syntacticallyValidSha512CryptHash();
+    const std::string original = "rdk_user:" + hash + ":19000:0:99999:7:::\n";
+    ASSERT_TRUE(writeSignedLabShadowFile(original));
+
+    HOSTIF_MsgData_t param = makeSecureUnlockParam(hash);
+    hostIf_DeviceInfo *pIface = hostIf_DeviceInfo::getInstance(0);
+    ASSERT_NE(pIface, nullptr);
+
+    EXPECT_EQ(pIface->set_xRDKCentralComRFCSecureUnlockSSHPassword(&param), OK);
+    EXPECT_EQ(readSignedLabShadowFile(), original);
+
+    std::remove(TEST_SIGNEDLAB_SHADOW_FILE);
 }
 
 TEST(deviceTest, get_xOpsDeviceMgmtForwardSSHEnable_Disable) {
@@ -9691,4 +10010,3 @@ GTEST_API_ int main(int argc, char *argv[]){
     ::testing::InitGoogleMock(&argc, argv);
     return RUN_ALL_TESTS();
 }
-

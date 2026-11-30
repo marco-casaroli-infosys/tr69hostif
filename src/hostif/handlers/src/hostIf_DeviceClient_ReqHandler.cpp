@@ -215,7 +215,15 @@ int DeviceClientReqHandler::handleSetMsg(HOSTIF_MsgData_t *stMsgData)
 	else if (strcasecmp(stMsgData->paramName,X_RDKDownloadManager_DownloadStatus) == 0)
         {
             ret = pIface->set_xRDKDownloadManager_DownloadStatus(stMsgData);
-        } 
+        }
+        else if (strcasecmp(stMsgData->paramName,X_RDKDownloadManager_PackageInstallPath) == 0)
+        {
+            ret = pIface->set_xRDKDownloadManager_PackageInstallPath(stMsgData);
+        }
+        else if (strcasecmp(stMsgData->paramName,X_RDKDownloadManager_PackageExpiryTime) == 0)
+        {
+            ret = pIface->set_xRDKDownloadManager_PackageExpiryTime(stMsgData);
+        }
         else if (strcasecmp(stMsgData->paramName,IPREMOTE_SUPPORT) == 0)
         {
             ret = pIface->set_Device_DeviceInfo_X_RDKCENTRAL_COM_IPRemoteSupportEnable(stMsgData);
@@ -614,6 +622,14 @@ int DeviceClientReqHandler::handleGetMsg(HOSTIF_MsgData_t *stMsgData)
         {
             ret = pIface->get_xOpsDMMoCALogPeriod(stMsgData);
         }
+        else if (strcasecmp(stMsgData->paramName, X_RDKDownloadManager_PackageInstallPath) == 0)
+        {
+            ret = pIface->get_xRDKDownloadManager_PackageInstallPath(stMsgData);
+        }
+        else if (strcasecmp(stMsgData->paramName, X_RDKDownloadManager_PackageExpiryTime) == 0)
+        {
+            ret = pIface->get_xRDKDownloadManager_PackageExpiryTime(stMsgData);
+        }
         else if (strcasecmp(stMsgData->paramName,xOpsDMUploadLogsNow_STR) == 0)
         {
             ret = pIface->get_xOpsDMUploadLogsNow(stMsgData);
@@ -751,11 +767,11 @@ int DeviceClientReqHandler::handleSetAttributesMsg(HOSTIF_MsgData_t *stMsgData)
         }
         else
         {
+            free(notifyKey);
+            free(notifyValuePtr);
             ret = NOK;
             RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"[%s:%s:%d] Not able to allocate Notify pointer %s\n", __FUNCTION__, __FILE__, __LINE__, stMsgData->paramName);
         }
-        free(notifyKey);//CID:86943 - Resource leak
-        free(notifyValuePtr);
     }
     else
     {
