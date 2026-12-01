@@ -529,7 +529,7 @@ size_t static writeCurlResponse(void *ptr, size_t size, size_t nmemb, string str
     return realsize;
 }
 
-string getJsonRPCData(std::string postData)
+string getJsonRPCData(const std::string& postData)
 {
     string response;
 	
