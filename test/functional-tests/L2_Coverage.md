@@ -27,7 +27,7 @@
 | Metric | Value |
 |---|:---:|
 | Feature files | 36 |
-| Feature scenarios | 471 |
+| Feature scenarios | 479 |
 | Pytest files | 2 |
 | Test functions (`test_*`) | 28 |
 | Mapped feature/test pairs | 0 / 36 |
@@ -97,7 +97,7 @@
 | `tr69hostif_opsdevicemgmt_rpc.feature` | 10 | **Missing test file** |
 | `tr69hostif_processor_processstatus.feature` | 9 | **Missing test file** |
 | `tr69hostif_rfc_store.feature` | 4 | **Missing test file** |
-| `tr69hostif_rfc_store_params.feature` | 12 | **Missing test file** |
+| `tr69hostif_rfc_store_params.feature` | 20 | **Missing test file** |
 | `tr69hostif_secure_debug_state.feature` | 6 | **Missing test file** |
 | `tr69hostif_std_params.feature` | 9 | **Missing test file** |
 | `tr69hostif_storageservice.feature` | 15 | **Missing test file** |
@@ -276,7 +276,7 @@ All mapped feature files have sufficient test function coverage.
 | 23 | `tr69hostif_opsdevicemgmt_rpc.feature` | 10 |
 | 24 | `tr69hostif_processor_processstatus.feature` | 9 |
 | 25 | `tr69hostif_rfc_store.feature` | 4 |
-| 26 | `tr69hostif_rfc_store_params.feature` | 12 |
+| 26 | `tr69hostif_rfc_store_params.feature` | 20 |
 | 27 | `tr69hostif_secure_debug_state.feature` | 6 |
 | 28 | `tr69hostif_std_params.feature` | 9 |
 | 29 | `tr69hostif_storageservice.feature` | 15 |
@@ -287,7 +287,7 @@ All mapped feature files have sufficient test function coverage.
 | 34 | `tr69hostif_webpa.feature` | 16 |
 | 35 | `tr69hostif_webpa_negative_edge_cases.feature` | 6 |
 | 36 | `tr69hostif_webpa_rdkdlmgr.feature` | 9 |
-| | **Total** | **471** |
+| | **Total** | **479** |
 
 ### Test Files
 
