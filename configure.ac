@@ -205,13 +205,22 @@ AM_CONDITIONAL([IS_TELEMETRY2_ENABLED], [test x$IS_TELEMETRY2_ENABLED = xtrue])
 AC_SUBST(T2_EVENT_FLAG)
 
 AC_ARG_ENABLE([powercontroller],
-[  --enable-powercontroller    Enable linking WPEFrameworkPowerController],
+[  --enable-powercontroller    Enable linking PowerController (Thunder 5 or WPEFramework/Thunder 4)],
 [case "${enableval}" in
   yes) powercontroller=true ;;
   no)  powercontroller=false ;;
   *) AC_MSG_ERROR([bad value ${enableval} for --enable-powercontroller]) ;;
 esac],[powercontroller=false])
-AM_CONDITIONAL([POWERCONTROLLER_ENABLE], [test x$powercontroller = xtrue])
+
+# Thunder 5 ships ThunderPowerController, Thunder 4 ships WPEFrameworkPowerController.
+# Prefer Thunder 5 and fall back to Thunder 4 with the Thunder namespace alias.
+AS_IF([test "x$powercontroller" = "xtrue"], [
+  PKG_CHECK_MODULES([POWERCONTROLLER], [ThunderPowerController], [], [
+    PKG_CHECK_MODULES([POWERCONTROLLER], [WPEFrameworkPowerController],
+      [POWERCONTROLLER_CFLAGS="$POWERCONTROLLER_CFLAGS -DThunder=WPEFramework"])
+  ])
+])
+AM_CONDITIONAL([POWERCONTROLLER_ENABLE], [test "x$powercontroller" = "xtrue"])
 
 
 

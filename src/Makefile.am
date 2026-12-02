@@ -71,6 +71,10 @@ if WITH_WEBPA_RFC
 AM_CXXFLAGS += -DWEBPA_RFC_ENABLED
 endif
 
+if POWERCONTROLLER_ENABLE
+AM_CXXFLAGS += $(POWERCONTROLLER_CFLAGS)
+endif
+
 AM_LDFLAGS = $(GLIB_LDFLAGS) $(GLIB_LIBS) \
 	$(G_THREAD_LIBS) -lyajl $(SOUP_LIBS) \
 	$(NEXUS_LIB) -ldbus-1 \
@@ -79,10 +83,6 @@ AM_LDFLAGS = $(GLIB_LDFLAGS) $(GLIB_LIBS) \
 if WITH_THUNDER_CLIENT
 else
 AM_LDFLAGS += -lds -ldshalcli
-endif
-
-if POWERCONTROLLER_ENABLE
-AM_LDFLAGS += -lThunderPowerController
 endif
 
 AM_CFLAGS =  $(GLIB_CFLAGS) $(GTHREAD_CFLAGS)
@@ -150,6 +150,10 @@ AM_CXXFLAGS += -I$(top_srcdir)/src/hostif/httpserver/include
 tr69hostif_LDADD += $(top_builddir)/src/hostif/httpserver/libhttpserver.la
 else
 AM_CXXFLAGS += $(NEW_HTTP_SERVER_DISABLE_FLAG)
+endif
+
+if POWERCONTROLLER_ENABLE
+tr69hostif_LDADD += $(POWERCONTROLLER_LIBS)
 endif
 
 if WITH_PARODUS_SUPPORT
