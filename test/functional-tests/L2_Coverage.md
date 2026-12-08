@@ -1,6 +1,6 @@
 # tr69hostif L2 Coverage Report
 
-**Generated:** 2026-12-01  
+**Generated:** 2026-12-08  
 **Component:** `tr69hostif` (`src/hostif/`)  
 **Test suite:** `test/functional-tests/`  
 **Coverage tool:** lcov (source-level instrumentation via `--coverage`)
