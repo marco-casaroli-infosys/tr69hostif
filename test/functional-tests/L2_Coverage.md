@@ -1,6 +1,6 @@
 # tr69hostif L2 Coverage Report
 
-**Generated:** 2026-12-08  
+**Generated:** 2026-12-09  
 **Component:** `tr69hostif` (`src/hostif/`)  
 **Test suite:** `test/functional-tests/`  
 **Coverage tool:** lcov (source-level instrumentation via `--coverage`)
@@ -13,14 +13,14 @@
 
 | Metric | Value |
 |---|:---:|
-| Source functions found | 25 |
-| Functions hit | 0 |
-| Functions not hit | 25 |
-| Current functional coverage | 0.0% |
+| Source functions found (lcov) | 971 |
+| Functions hit (lcov) | 16 |
+| Functions not hit (lcov) | 955 |
+| Current functional coverage (lcov) | 1.6% |
 | Target L2 functional coverage | ~100% |
 
-> Function coverage = functions called at least once during the L2 run (lcov `FNDA` > 0),
-> divided by all function definitions in `src/hostif/**/*.c`, including those compiled out by `#if`.
+> Function counts and hits use lcov FNF/FNH records from matched source files.
+> Source discovery includes C and C++ files under `src/hostif/**/*.{c,cc,cpp,cxx}`; coverage is limited to files recorded by lcov.
 
 **L2 Test Summary**
 
@@ -28,13 +28,13 @@
 |---|:---:|
 | Feature files | 36 |
 | Feature scenarios | 479 |
-| Pytest files | 2 |
-| Test functions (`test_*`) | 28 |
-| Mapped feature/test pairs | 0 / 36 |
-| Unmatched test files | 2 |
-| Line coverage (lcov) | N/A (0 of 0 lines) |
+| Pytest files | 30 |
+| Test functions (`test_*`) | 500 |
+| Mapped feature/test pairs | 27 / 36 |
+| Unmatched test files | 3 |
+| Line coverage (lcov) | 1.2% (177 of 15056 lines) |
 
-> Function definitions are discovered with a heuristic C source scan.
+> Function totals are read from lcov rather than inferred from a source-code heuristic.
 > Disabled test functions (skip markers or commented definitions): 0;
 > files with no enabled test functions: 0.
 > Test counts include skipped definitions and are not pass/fail results. Skip counts are
@@ -48,11 +48,39 @@
 
 | # | Feature File | Scenarios | Test File | Tests | Status |
 |:---:|---|:---:|---|:---:|:---:|
-| | **Totals** | **0** | | **0** | |
+| 1 | `tr69hostif_account_thunder_plugin.feature` | 2 | `tr69hostif_account_thunder_plugin.py` | 2 | PASS |
+| 2 | `tr69hostif_authservice_thunder_plugin.feature` | 3 | `tr69hostif_authservice_thunder_plugin.py` | 3 | PASS |
+| 3 | `tr69hostif_bluetooth.feature` | 7 | `tr69hostif_bluetooth.py` | 35 | PASS |
+| 4 | `tr69hostif_custom.feature` | 16 | `tr69hostif_custom.py` | 42 | PASS |
+| 5 | `tr69hostif_device_info.feature` | 30 | `tr69hostif_device_info.py` | 34 | PASS |
+| 6 | `tr69hostif_deviceip.feature` | 9 | `tr69hostif_deviceip.py` | 5 | **GAP** (4 missing) |
+| 7 | `tr69hostif_devicetime.feature` | 14 | `tr69hostif_devicetime.py` | 19 | PASS |
+| 8 | `tr69hostif_dhcpv4.feature` | 4 | `tr69hostif_dhcpv4.py` | 4 | PASS |
+| 9 | `tr69hostif_ethernet_handlers.feature` | 30 | `tr69hostif_ethernet_handlers.py` | 30 | PASS |
+| 10 | `tr69hostif_http_server.feature` | 14 | `tr69hostif_http_server.py` | 8 | **GAP** (6 missing) |
+| 11 | `tr69hostif_interfacestack.feature` | 3 | `tr69hostif_interfacestack.py` | 3 | PASS |
+| 12 | `tr69hostif_ip.feature` | 33 | `tr69hostif_ip.py` | 68 | PASS |
+| 13 | `tr69hostif_ipremotesupport.feature` | 5 | `tr69hostif_ipremotesupport.py` | 5 | PASS |
+| 14 | `tr69hostif_moca.feature` | 59 | `tr69hostif_moca.py` | 63 | PASS |
+| 15 | `tr69hostif_negative_edge_cases.feature` | 4 | `tr69hostif_negative_edge_cases.py` | 4 | PASS |
+| 16 | `tr69hostif_opsdevicemgmt_logging.feature` | 7 | `tr69hostif_opsdevicemgmt_logging.py` | 7 | PASS |
+| 17 | `tr69hostif_opsdevicemgmt_rpc.feature` | 10 | `tr69hostif_opsdevicemgmt_rpc.py` | 10 | PASS |
+| 18 | `tr69hostif_processor_processstatus.feature` | 9 | `tr69hostif_processor_processstatus.py` | 9 | PASS |
+| 19 | `tr69hostif_rfc_store.feature` | 4 | `tr69hostif_rfc_store.py` | 4 | PASS |
+| 20 | `tr69hostif_rfc_store_params.feature` | 20 | `tr69hostif_rfc_store_params.py` | 20 | PASS |
+| 21 | `tr69hostif_std_params.feature` | 9 | `tr69hostif_std_params.py` | 9 | PASS |
+| 22 | `tr69hostif_storageservice.feature` | 15 | `tr69hostif_storageservice.py` | 15 | PASS |
+| 23 | `tr69hostif_system_thunder_plugin.feature` | 1 | `tr69hostif_system_thunder_plugin.py` | 2 | PASS |
+| 24 | `tr69hostif_thunder_negative_edge_cases.feature` | 3 | `tr69hostif_thunder_negative_edge_cases.py` | 3 | PASS |
+| 25 | `tr69hostif_webpa.feature` | 16 | `tr69hostif_webpa.py` | 17 | PASS |
+| 26 | `tr69hostif_webpa_negative_edge_cases.feature` | 6 | `tr69hostif_webpa_negative_edge_cases.py` | 6 | PASS |
+| 27 | `tr69hostif_webpa_rdkdlmgr.feature` | 9 | `tr69hostif_webpa_rdkdlmgr.py` | 9 | PASS |
+| | **Totals** | **342** | | **436** | |
 
 > PASS means the test-definition count meets the scenario count, not that tests passed.
 > Matching uses the same relative directory and feature stem, with an optional
-> test_ prefix. Scenario Outline rows and parametrized cases are not expanded.
+> test_ prefix and explicit aliases for renamed test modules. Scenario Outline rows
+> and parametrized cases are not expanded.
 
 ### 2.2 Tests Exceeding Scenario Count
 
@@ -60,6 +88,14 @@
 
 | Feature File | Scenarios | Test File | Tests | Extra |
 |---|:---:|---|:---:|:---:|
+| `tr69hostif_bluetooth.feature` | 7 | `tr69hostif_bluetooth.py` | 35 | +28 |
+| `tr69hostif_custom.feature` | 16 | `tr69hostif_custom.py` | 42 | +26 |
+| `tr69hostif_device_info.feature` | 30 | `tr69hostif_device_info.py` | 34 | +4 |
+| `tr69hostif_devicetime.feature` | 14 | `tr69hostif_devicetime.py` | 19 | +5 |
+| `tr69hostif_ip.feature` | 33 | `tr69hostif_ip.py` | 68 | +35 |
+| `tr69hostif_moca.feature` | 59 | `tr69hostif_moca.py` | 63 | +4 |
+| `tr69hostif_system_thunder_plugin.feature` | 1 | `tr69hostif_system_thunder_plugin.py` | 2 | +1 |
+| `tr69hostif_webpa.feature` | 16 | `tr69hostif_webpa.py` | 17 | +1 |
 
 ### 2.3 Orphan Tests (test exists, no feature file)
 
@@ -67,47 +103,21 @@
 |---|:---:|---|
 | `test_bootup_sequence.py` | 18 | **Missing `.feature` file** |
 | `test_handlers_communications.py` | 10 | **Missing `.feature` file** |
+| `tr69hostif_stbservice_thunder.py` | 36 | **Missing `.feature` file** |
 
 ### 2.4 Orphan Features (feature exists, no test file)
 
 | Feature File | Scenarios | Note |
 |---|:---:|---|
-| `tr69hostif_account_thunder_plugin.feature` | 2 | **Missing test file** |
-| `tr69hostif_authservice_thunder_plugin.feature` | 3 | **Missing test file** |
-| `tr69hostif_bluetooth.feature` | 7 | **Missing test file** |
 | `tr69hostif_bootup_sequence.feature` | 18 | **Missing test file** |
-| `tr69hostif_custom.feature` | 16 | **Missing test file** |
-| `tr69hostif_device_info.feature` | 30 | **Missing test file** |
-| `tr69hostif_deviceip.feature` | 9 | **Missing test file** |
-| `tr69hostif_devicetime.feature` | 14 | **Missing test file** |
-| `tr69hostif_dhcpv4.feature` | 4 | **Missing test file** |
 | `tr69hostif_ethernet.feature` | 13 | **Missing test file** |
-| `tr69hostif_ethernet_handlers.feature` | 30 | **Missing test file** |
 | `tr69hostif_handlers_communications.feature` | 21 | **Missing test file** |
-| `tr69hostif_http_server.feature` | 14 | **Missing test file** |
-| `tr69hostif_interfacestack.feature` | 3 | **Missing test file** |
-| `tr69hostif_ip.feature` | 33 | **Missing test file** |
-| `tr69hostif_ipremotesupport.feature` | 5 | **Missing test file** |
-| `tr69hostif_moca.feature` | 59 | **Missing test file** |
-| `tr69hostif_negative_edge_cases.feature` | 4 | **Missing test file** |
 | `tr69hostif_negative_tests.feature` | 26 | **Missing test file** |
 | `tr69hostif_networkmanager_endpoint_thunder_plugin.feature` | 7 | **Missing test file** |
 | `tr69hostif_networkmanager_ssid_thunder_plugin.feature` | 8 | **Missing test file** |
-| `tr69hostif_opsdevicemgmt_logging.feature` | 7 | **Missing test file** |
-| `tr69hostif_opsdevicemgmt_rpc.feature` | 10 | **Missing test file** |
-| `tr69hostif_processor_processstatus.feature` | 9 | **Missing test file** |
-| `tr69hostif_rfc_store.feature` | 4 | **Missing test file** |
-| `tr69hostif_rfc_store_params.feature` | 20 | **Missing test file** |
 | `tr69hostif_secure_debug_state.feature` | 6 | **Missing test file** |
-| `tr69hostif_std_params.feature` | 9 | **Missing test file** |
-| `tr69hostif_storageservice.feature` | 15 | **Missing test file** |
-| `tr69hostif_system_thunder_plugin.feature` | 1 | **Missing test file** |
-| `tr69hostif_thunder_negative_edge_cases.feature` | 3 | **Missing test file** |
 | `tr69hostif_thunder_plugins.feature` | 9 | **Missing test file** |
 | `tr69hostif_time_chrony.feature` | 29 | **Missing test file** |
-| `tr69hostif_webpa.feature` | 16 | **Missing test file** |
-| `tr69hostif_webpa_negative_edge_cases.feature` | 6 | **Missing test file** |
-| `tr69hostif_webpa_rdkdlmgr.feature` | 9 | **Missing test file** |
 
 ---
 
@@ -116,9 +126,107 @@
 | Module | Lines | Functions | Coverage Bar |
 |---|:---:|:---:|---|
 | `backgroundrun.c` | — | — | no data |
+| `hostif/handlers/src/gtest/handlers_test.cpp` | — | — | no data |
+| `hostif/handlers/src/hostIf_DHCPv4Client_ReqHandler.cpp` | — | — | no data |
+| `hostif/handlers/src/hostIf_DeviceClient_ReqHandler.cpp` | 0.0% (0/409) | 0.0% (0/11) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/handlers/src/hostIf_EthernetClient_ReqHandler.cpp` | 0.0% (0/198) | 0.0% (0/10) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/handlers/src/hostIf_IARM_ReqHandler.cpp` | 0.0% (0/190) | 0.0% (0/17) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/handlers/src/hostIf_IPClient_ReqHandler.cpp` | 0.0% (0/226) | 0.0% (0/13) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/handlers/src/hostIf_InterfaceStackClient_ReqHandler.cpp` | — | — | no data |
+| `hostif/handlers/src/hostIf_MoCAClient_ReqHandler.cpp` | — | — | no data |
+| `hostif/handlers/src/hostIf_NotificationHandler.cpp` | 0.0% (0/172) | 0.0% (0/12) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/handlers/src/hostIf_StorageService_ReqHandler.cpp` | — | — | no data |
+| `hostif/handlers/src/hostIf_TimeClient_ReqHandler.cpp` | 0.0% (0/180) | 0.0% (0/9) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/handlers/src/hostIf_XREClient_ReqHandler.cpp` | 0.0% (0/91) | 0.0% (0/13) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/handlers/src/hostIf_XrdkCentralT2_ReqHandler.cpp` | 0.0% (0/76) | 0.0% (0/7) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/handlers/src/hostIf_dsClient_ReqHandler.cpp` | 0.0% (0/191) | 0.0% (0/9) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/handlers/src/hostIf_jsonReqHandlerThread.cpp` | 0.0% (0/148) | 0.0% (0/16) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/handlers/src/hostIf_msgHandler.cpp` | 0.0% (0/297) | 0.0% (0/11) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/handlers/src/hostIf_rbus_Dml_Provider.cpp` | 0.0% (0/340) | 0.0% (0/9) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/handlers/src/hostIf_sysScriptHandler.cpp` | — | — | no data |
+| `hostif/handlers/src/hostIf_updateHandler.cpp` | 0.0% (0/56) | 0.0% (0/6) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/handlers/src/x_rdk_req_handler.cpp` | 0.0% (0/37) | 0.0% (0/7) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/httpserver/src/XrdkCentralComRFCVar.cpp` | 0.0% (0/75) | 0.0% (0/6) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/httpserver/src/gtest/gtest_httpserver.cpp` | — | — | no data |
+| `hostif/httpserver/src/http_server.cpp` | 0.0% (0/138) | 0.0% (0/3) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/httpserver/src/request_handler.cpp` | 0.0% (0/449) | 0.0% (0/12) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/parodusClient/gtest/dm_test.cpp` | — | — | no data |
+| `hostif/parodusClient/pal/libpd.cpp` | 27.8% (57/205) | 55.6% (5/9) | `██████░░░░░░░░░░░░░░` |
+| `hostif/parodusClient/pal/mock-parodus/parodus.cpp` | — | — | no data |
+| `hostif/parodusClient/pal/webpa_adapter.cpp` | 1.3% (3/233) | 12.5% (1/8) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/parodusClient/pal/webpa_attribute.cpp` | 0.0% (0/85) | 0.0% (0/6) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/parodusClient/pal/webpa_notification.cpp` | 4.2% (5/118) | 25.0% (1/4) | `█░░░░░░░░░░░░░░░░░░░` |
+| `hostif/parodusClient/pal/webpa_parameter.cpp` | 25.9% (112/432) | 60.0% (9/15) | `█████░░░░░░░░░░░░░░░` |
+| `hostif/parodusClient/startParodus/startParodus.cpp` | 0.0% (0/258) | 0.0% (0/6) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/parodusClient/startParodus/startParodus_spport.cpp` | — | — | no data |
+| `hostif/parodusClient/waldb/waldb.cpp` | 0.0% (0/514) | 0.0% (0/22) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/DHCPv4/Device_DHCPv4_Client.cpp` | — | — | no data |
+| `hostif/profiles/DHCPv4/gtest/gtest_dhcpv4.cpp` | — | — | no data |
+| `hostif/profiles/Device/gtest/gtest_device.cpp` | — | — | no data |
+| `hostif/profiles/Device/x_rdk_profile.cpp` | 0.0% (0/116) | 0.0% (0/9) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/DeviceInfo/Device_DeviceInfo.cpp` | 0.0% (0/2904) | 0.0% (0/155) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/DeviceInfo/Device_DeviceInfo_ProcessStatus.cpp` | 0.0% (0/99) | 0.0% (0/10) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/DeviceInfo/Device_DeviceInfo_ProcessStatus_Process.cpp` | 0.0% (0/252) | 0.0% (0/18) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/DeviceInfo/Device_DeviceInfo_Processor.cpp` | 0.0% (0/71) | 0.0% (0/9) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/DeviceInfo/XrdkBlueTooth.cpp` | — | — | no data |
+| `hostif/profiles/DeviceInfo/XrdkCentralComBSStore.cpp` | 0.0% (0/463) | 0.0% (0/20) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/DeviceInfo/XrdkCentralComBSStoreJournal.cpp` | 0.0% (0/252) | 0.0% (0/17) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/DeviceInfo/XrdkCentralComRFC.cpp` | 0.0% (0/48) | 0.0% (0/7) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/DeviceInfo/XrdkCentralComRFCStore.cpp` | 0.0% (0/304) | 0.0% (0/15) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/DeviceInfo/gtest/gtest_main.cpp` | — | — | no data |
+| `hostif/profiles/Ethernet/Device_Ethernet_Interface.cpp` | 0.0% (0/324) | 0.0% (0/27) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/Ethernet/Device_Ethernet_Interface_Stats.cpp` | 0.0% (0/316) | 0.0% (0/25) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/Ethernet/gtest/gtest_ethernet.cpp` | — | — | no data |
+| `hostif/profiles/IP/Device_IP.cpp` | 0.0% (0/279) | 0.0% (0/26) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/IP/Device_IP_ActivePort.cpp` | 0.0% (0/174) | 0.0% (0/14) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/IP/Device_IP_Diagnostics_IPPing.cpp` | 0.0% (0/41) | 0.0% (0/4) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/IP/Device_IP_Diagnostics_SpeedTest.cpp` | — | — | no data |
+| `hostif/profiles/IP/Device_IP_Interface.cpp` | 0.0% (0/439) | 0.0% (0/48) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/IP/Device_IP_Interface_IPv4Address.cpp` | 0.0% (0/255) | 0.0% (0/24) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/IP/Device_IP_Interface_IPv6Address.cpp` | 0.0% (0/789) | 0.0% (0/62) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/IP/Device_IP_Interface_Stats.cpp` | 0.0% (0/288) | 0.0% (0/25) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/InterfaceStack/Device_InterfaceStack.cpp` | — | — | no data |
+| `hostif/profiles/STBService/Capabilities.cpp` | — | — | no data |
+| `hostif/profiles/STBService/Capabilities_Thunder.cpp` | 0.0% (0/256) | 0.0% (0/12) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/STBService/Components_AudioOutput.cpp` | — | — | no data |
+| `hostif/profiles/STBService/Components_AudioOutput_Thunder.cpp` | 0.0% (0/275) | 0.0% (0/23) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/STBService/Components_DisplayDevice.cpp` | — | — | no data |
+| `hostif/profiles/STBService/Components_DisplayDevice_Thunder.cpp` | 0.0% (0/145) | 0.0% (0/9) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/STBService/Components_HDMI.cpp` | — | — | no data |
+| `hostif/profiles/STBService/Components_HDMI_Thunder.cpp` | 0.0% (0/189) | 0.0% (0/18) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/STBService/Components_SPDIF.cpp` | — | — | no data |
+| `hostif/profiles/STBService/Components_SPDIF_Thunder.cpp` | 0.0% (0/112) | 0.0% (0/13) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/STBService/Components_VideoDecoder.cpp` | — | — | no data |
+| `hostif/profiles/STBService/Components_VideoDecoder_Thunder.cpp` | 0.0% (0/127) | 0.0% (0/14) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/STBService/Components_VideoOutput.cpp` | — | — | no data |
+| `hostif/profiles/STBService/Components_VideoOutput_Thunder.cpp` | 0.0% (0/183) | 0.0% (0/18) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/STBService/Components_XrdkEMMC.cpp` | — | — | no data |
+| `hostif/profiles/STBService/Components_XrdkSDCard.cpp` | — | — | no data |
+| `hostif/profiles/STBService/gtest/gtest_stbservice_thunder.cpp` | — | — | no data |
+| `hostif/profiles/STBService/gtest/thunder_plugin_stub.cpp` | — | — | no data |
+| `hostif/profiles/StorageService/Service_Storage.cpp` | — | — | no data |
+| `hostif/profiles/StorageService/Service_Storage_PhyMedium.cpp` | — | — | no data |
+| `hostif/profiles/Time/Device_Time.cpp` | 0.0% (0/318) | 0.0% (0/36) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/Time/gtest/gtest_time.cpp` | — | — | no data |
+| `hostif/profiles/moca/Device_MoCA_Interface.cpp` | — | — | no data |
+| `hostif/profiles/moca/Device_MoCA_Interface_AssociatedDevice.cpp` | — | — | no data |
+| `hostif/profiles/moca/Device_MoCA_Interface_QoS.cpp` | — | — | no data |
+| `hostif/profiles/moca/Device_MoCA_Interface_QoS_FlowStats.cpp` | — | — | no data |
+| `hostif/profiles/moca/Device_MoCA_Interface_Stats.cpp` | — | — | no data |
+| `hostif/profiles/moca/Device_MoCA_Interface_X_RDKCENTRAL_COM_MeshTable.cpp` | — | — | no data |
+| `hostif/src/IniFile.cpp` | 0.0% (0/43) | 0.0% (0/6) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/src/gtest/gtest_src.cpp` | — | — | no data |
+| `hostif/src/hostIf_main.cpp` | 0.0% (0/275) | 0.0% (0/10) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/src/hostIf_utils.cpp` | 0.0% (0/601) | 0.0% (0/56) | `░░░░░░░░░░░░░░░░░░░░` |
+| `unittest/stubs/dm_stubs.cpp` | — | — | no data |
+| `unittest/stubs/ds/libprocps.cpp` | — | — | no data |
+| `unittest/stubs/file_writer.cpp` | — | — | no data |
+| `unittest/stubs/iarm_stubs.cpp` | — | — | no data |
 | `unittest/stubs/paramMgr.c` | — | — | no data |
+| `unittest/stubs/powerctrl_stubs.cpp` | — | — | no data |
 | `unittest/stubs/secure_wrapper.c` | — | — | no data |
 | `unittest/stubs/telemetry_msgsender_stub.c` | — | — | no data |
+| `unittest/stubs/uploadstblogs_mock.cpp` | — | — | no data |
 | `unittest/stubs/wdmp-c.c` | — | — | no data |
 | `unittest/stubs/wdmp_internal.c` | — | — | no data |
 
@@ -192,12 +300,16 @@
 
 ## 5. Scenario-to-Test Gap Analysis
 
-All mapped feature files have sufficient test function coverage.
+| Feature File | Scenarios | Tests | Missing |
+|---|:---:|:---:|:---:|
+| `tr69hostif_deviceip.feature` | 9 | 5 | **4** |
+| `tr69hostif_http_server.feature` | 14 | 8 | **6** |
 
 **Orphan tests** (no feature file):
 
 - `test_bootup_sequence.py`
 - `test_handlers_communications.py`
+- `tr69hostif_stbservice_thunder.py`
 
 > Unmatched features are listed in section 2.4; counts alone do not prove behavior coverage.
 
@@ -295,4 +407,32 @@ All mapped feature files have sufficient test function coverage.
 |:---:|---|:---:|
 | 1 | `test_bootup_sequence.py` | 18 |
 | 2 | `test_handlers_communications.py` | 10 |
-| | **Total** | **28** |
+| 3 | `tr69hostif_account_thunder_plugin.py` | 2 |
+| 4 | `tr69hostif_authservice_thunder_plugin.py` | 3 |
+| 5 | `tr69hostif_bluetooth.py` | 35 |
+| 6 | `tr69hostif_custom.py` | 42 |
+| 7 | `tr69hostif_device_info.py` | 34 |
+| 8 | `tr69hostif_deviceip.py` | 5 |
+| 9 | `tr69hostif_devicetime.py` | 19 |
+| 10 | `tr69hostif_dhcpv4.py` | 4 |
+| 11 | `tr69hostif_ethernet_handlers.py` | 30 |
+| 12 | `tr69hostif_http_server.py` | 8 |
+| 13 | `tr69hostif_interfacestack.py` | 3 |
+| 14 | `tr69hostif_ip.py` | 68 |
+| 15 | `tr69hostif_ipremotesupport.py` | 5 |
+| 16 | `tr69hostif_moca.py` | 63 |
+| 17 | `tr69hostif_negative_edge_cases.py` | 4 |
+| 18 | `tr69hostif_opsdevicemgmt_logging.py` | 7 |
+| 19 | `tr69hostif_opsdevicemgmt_rpc.py` | 10 |
+| 20 | `tr69hostif_processor_processstatus.py` | 9 |
+| 21 | `tr69hostif_rfc_store.py` | 4 |
+| 22 | `tr69hostif_rfc_store_params.py` | 20 |
+| 23 | `tr69hostif_stbservice_thunder.py` | 36 |
+| 24 | `tr69hostif_std_params.py` | 9 |
+| 25 | `tr69hostif_storageservice.py` | 15 |
+| 26 | `tr69hostif_system_thunder_plugin.py` | 2 |
+| 27 | `tr69hostif_thunder_negative_edge_cases.py` | 3 |
+| 28 | `tr69hostif_webpa.py` | 17 |
+| 29 | `tr69hostif_webpa_negative_edge_cases.py` | 6 |
+| 30 | `tr69hostif_webpa_rdkdlmgr.py` | 9 |
+| | **Total** | **500** |
