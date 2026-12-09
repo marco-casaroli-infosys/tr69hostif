@@ -2,6 +2,10 @@
   "component_id": "tr69hostif",
   "source_label": "src/hostif/",
   "test_suite": "test/functional-tests/",
+  "test_aliases": {
+    "tr69hostif_bootup_sequence.feature": "test_bootup_sequence.py",
+    "tr69hostif_handlers_communications.feature": "test_handlers_communications.py"
+  },
   "target_coverage": "~100%",
   "source_order": [
     "src/", "handlers/src/", "httpserver/src/", "parodusClient/",
@@ -40,7 +44,7 @@
     "|---|:---:|",
     "| Device info | YES |",
     "| Device time | YES |",
-    "| Device IP | PARTIAL (4 missing, 1 skipped) |",
+    "| Device IP | PARTIAL (4 fewer test definitions than scenarios; one has a conditional skip) |",
     "| Processor / process status | YES |",
     "| Storage service | YES |",
     "| Ops device mgmt (logging, RPC) | YES |",
@@ -85,7 +89,7 @@
     "| 5 | Add tests for `tr69hostif_ethernet.feature` (13 scenarios) |",
     "| 6 | Add tests for `tr69hostif_thunder_plugins.feature` (9 scenarios) |",
     "| 7 | Add a pytest file and `run_l2.sh` entry for `tr69hostif_secure_debug_state.feature` (6 scenarios) |",
-    "| 8 | Complete missing tests in `tr69hostif_deviceip.py` (4 missing) and un-skip the skipped test |",
+    "| 8 | Complete the 4 missing `tr69hostif_deviceip.py` test definitions and review its conditional skip |",
     "| 9 | Add `tr69hostif_stbservice_thunder.feature` for the existing 36 tests |",
     "",
     "### Priority 3 \u2014 Nice to Have",
