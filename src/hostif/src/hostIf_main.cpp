@@ -146,7 +146,6 @@ pthread_mutex_t     graceful_exit_mutex;
 #define UNUSED(x)   ((void)(x))
 
 #ifdef USECOV
-extern void __gcov_dump(void);
 extern "C" void __gcov_dump(void);
 #endif
 
