@@ -13,10 +13,10 @@
 
 | Metric | Value |
 |---|:---:|
-| Source functions found (lcov) | 971 |
+| Source functions found (lcov) | 899 |
 | Functions hit (lcov) | 16 |
-| Functions not hit (lcov) | 955 |
-| Current functional coverage (lcov) | 1.6% |
+| Functions not hit (lcov) | 883 |
+| Current functional coverage (lcov) | 1.8% |
 | Target L2 functional coverage | ~100% |
 
 > Function counts and hits use lcov FNF/FNH records from matched source files.
@@ -32,7 +32,7 @@
 | Test functions (`test_*`) | 500 |
 | Mapped feature/test pairs | 29 / 36 |
 | Unmatched test files | 1 |
-| Line coverage (lcov) | 1.2% (177 of 15056 lines) |
+| Line coverage (lcov) | 1.3% (177 of 14137 lines) |
 
 > Function totals are read from lcov rather than inferred from a source-code heuristic.
 > Disabled test functions (skip markers or commented definitions): 0;
@@ -212,10 +212,10 @@
 | `hostif/profiles/moca/Device_MoCA_Interface_QoS_FlowStats.cpp` | — | — | no data |
 | `hostif/profiles/moca/Device_MoCA_Interface_Stats.cpp` | — | — | no data |
 | `hostif/profiles/moca/Device_MoCA_Interface_X_RDKCENTRAL_COM_MeshTable.cpp` | — | — | no data |
-| `hostif/src/IniFile.cpp` | 0.0% (0/43) | 0.0% (0/6) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/src/IniFile.cpp` | — | — | no data |
 | `hostif/src/gtest/gtest_src.cpp` | — | — | no data |
-| `hostif/src/hostIf_main.cpp` | 0.0% (0/275) | 0.0% (0/10) | `░░░░░░░░░░░░░░░░░░░░` |
-| `hostif/src/hostIf_utils.cpp` | 0.0% (0/601) | 0.0% (0/56) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/src/hostIf_main.cpp` | — | — | no data |
+| `hostif/src/hostIf_utils.cpp` | — | — | no data |
 | `unittest/stubs/dm_stubs.cpp` | — | — | no data |
 | `unittest/stubs/ds/libprocps.cpp` | — | — | no data |
 | `unittest/stubs/file_writer.cpp` | — | — | no data |
