@@ -30,8 +30,8 @@
 | Feature scenarios | 479 |
 | Pytest files | 30 |
 | Test functions (`test_*`) | 500 |
-| Mapped feature/test pairs | 27 / 36 |
-| Unmatched test files | 3 |
+| Mapped feature/test pairs | 29 / 36 |
+| Unmatched test files | 1 |
 | Line coverage (lcov) | 1.2% (177 of 15056 lines) |
 
 > Function totals are read from lcov rather than inferred from a source-code heuristic.
@@ -51,31 +51,33 @@
 | 1 | `tr69hostif_account_thunder_plugin.feature` | 2 | `tr69hostif_account_thunder_plugin.py` | 2 | PASS |
 | 2 | `tr69hostif_authservice_thunder_plugin.feature` | 3 | `tr69hostif_authservice_thunder_plugin.py` | 3 | PASS |
 | 3 | `tr69hostif_bluetooth.feature` | 7 | `tr69hostif_bluetooth.py` | 35 | PASS |
-| 4 | `tr69hostif_custom.feature` | 16 | `tr69hostif_custom.py` | 42 | PASS |
-| 5 | `tr69hostif_device_info.feature` | 30 | `tr69hostif_device_info.py` | 34 | PASS |
-| 6 | `tr69hostif_deviceip.feature` | 9 | `tr69hostif_deviceip.py` | 5 | **GAP** (4 missing) |
-| 7 | `tr69hostif_devicetime.feature` | 14 | `tr69hostif_devicetime.py` | 19 | PASS |
-| 8 | `tr69hostif_dhcpv4.feature` | 4 | `tr69hostif_dhcpv4.py` | 4 | PASS |
-| 9 | `tr69hostif_ethernet_handlers.feature` | 30 | `tr69hostif_ethernet_handlers.py` | 30 | PASS |
-| 10 | `tr69hostif_http_server.feature` | 14 | `tr69hostif_http_server.py` | 8 | **GAP** (6 missing) |
-| 11 | `tr69hostif_interfacestack.feature` | 3 | `tr69hostif_interfacestack.py` | 3 | PASS |
-| 12 | `tr69hostif_ip.feature` | 33 | `tr69hostif_ip.py` | 68 | PASS |
-| 13 | `tr69hostif_ipremotesupport.feature` | 5 | `tr69hostif_ipremotesupport.py` | 5 | PASS |
-| 14 | `tr69hostif_moca.feature` | 59 | `tr69hostif_moca.py` | 63 | PASS |
-| 15 | `tr69hostif_negative_edge_cases.feature` | 4 | `tr69hostif_negative_edge_cases.py` | 4 | PASS |
-| 16 | `tr69hostif_opsdevicemgmt_logging.feature` | 7 | `tr69hostif_opsdevicemgmt_logging.py` | 7 | PASS |
-| 17 | `tr69hostif_opsdevicemgmt_rpc.feature` | 10 | `tr69hostif_opsdevicemgmt_rpc.py` | 10 | PASS |
-| 18 | `tr69hostif_processor_processstatus.feature` | 9 | `tr69hostif_processor_processstatus.py` | 9 | PASS |
-| 19 | `tr69hostif_rfc_store.feature` | 4 | `tr69hostif_rfc_store.py` | 4 | PASS |
-| 20 | `tr69hostif_rfc_store_params.feature` | 20 | `tr69hostif_rfc_store_params.py` | 20 | PASS |
-| 21 | `tr69hostif_std_params.feature` | 9 | `tr69hostif_std_params.py` | 9 | PASS |
-| 22 | `tr69hostif_storageservice.feature` | 15 | `tr69hostif_storageservice.py` | 15 | PASS |
-| 23 | `tr69hostif_system_thunder_plugin.feature` | 1 | `tr69hostif_system_thunder_plugin.py` | 2 | PASS |
-| 24 | `tr69hostif_thunder_negative_edge_cases.feature` | 3 | `tr69hostif_thunder_negative_edge_cases.py` | 3 | PASS |
-| 25 | `tr69hostif_webpa.feature` | 16 | `tr69hostif_webpa.py` | 17 | PASS |
-| 26 | `tr69hostif_webpa_negative_edge_cases.feature` | 6 | `tr69hostif_webpa_negative_edge_cases.py` | 6 | PASS |
-| 27 | `tr69hostif_webpa_rdkdlmgr.feature` | 9 | `tr69hostif_webpa_rdkdlmgr.py` | 9 | PASS |
-| | **Totals** | **342** | | **436** | |
+| 4 | `tr69hostif_bootup_sequence.feature` | 18 | `test_bootup_sequence.py` | 18 | PASS |
+| 5 | `tr69hostif_custom.feature` | 16 | `tr69hostif_custom.py` | 42 | PASS |
+| 6 | `tr69hostif_device_info.feature` | 30 | `tr69hostif_device_info.py` | 34 | PASS |
+| 7 | `tr69hostif_deviceip.feature` | 9 | `tr69hostif_deviceip.py` | 5 | **GAP** (4 missing) |
+| 8 | `tr69hostif_devicetime.feature` | 14 | `tr69hostif_devicetime.py` | 19 | PASS |
+| 9 | `tr69hostif_dhcpv4.feature` | 4 | `tr69hostif_dhcpv4.py` | 4 | PASS |
+| 10 | `tr69hostif_ethernet_handlers.feature` | 30 | `tr69hostif_ethernet_handlers.py` | 30 | PASS |
+| 11 | `tr69hostif_handlers_communications.feature` | 21 | `test_handlers_communications.py` | 10 | **GAP** (11 missing) |
+| 12 | `tr69hostif_http_server.feature` | 14 | `tr69hostif_http_server.py` | 8 | **GAP** (6 missing) |
+| 13 | `tr69hostif_interfacestack.feature` | 3 | `tr69hostif_interfacestack.py` | 3 | PASS |
+| 14 | `tr69hostif_ip.feature` | 33 | `tr69hostif_ip.py` | 68 | PASS |
+| 15 | `tr69hostif_ipremotesupport.feature` | 5 | `tr69hostif_ipremotesupport.py` | 5 | PASS |
+| 16 | `tr69hostif_moca.feature` | 59 | `tr69hostif_moca.py` | 63 | PASS |
+| 17 | `tr69hostif_negative_edge_cases.feature` | 4 | `tr69hostif_negative_edge_cases.py` | 4 | PASS |
+| 18 | `tr69hostif_opsdevicemgmt_logging.feature` | 7 | `tr69hostif_opsdevicemgmt_logging.py` | 7 | PASS |
+| 19 | `tr69hostif_opsdevicemgmt_rpc.feature` | 10 | `tr69hostif_opsdevicemgmt_rpc.py` | 10 | PASS |
+| 20 | `tr69hostif_processor_processstatus.feature` | 9 | `tr69hostif_processor_processstatus.py` | 9 | PASS |
+| 21 | `tr69hostif_rfc_store.feature` | 4 | `tr69hostif_rfc_store.py` | 4 | PASS |
+| 22 | `tr69hostif_rfc_store_params.feature` | 20 | `tr69hostif_rfc_store_params.py` | 20 | PASS |
+| 23 | `tr69hostif_std_params.feature` | 9 | `tr69hostif_std_params.py` | 9 | PASS |
+| 24 | `tr69hostif_storageservice.feature` | 15 | `tr69hostif_storageservice.py` | 15 | PASS |
+| 25 | `tr69hostif_system_thunder_plugin.feature` | 1 | `tr69hostif_system_thunder_plugin.py` | 2 | PASS |
+| 26 | `tr69hostif_thunder_negative_edge_cases.feature` | 3 | `tr69hostif_thunder_negative_edge_cases.py` | 3 | PASS |
+| 27 | `tr69hostif_webpa.feature` | 16 | `tr69hostif_webpa.py` | 17 | PASS |
+| 28 | `tr69hostif_webpa_negative_edge_cases.feature` | 6 | `tr69hostif_webpa_negative_edge_cases.py` | 6 | PASS |
+| 29 | `tr69hostif_webpa_rdkdlmgr.feature` | 9 | `tr69hostif_webpa_rdkdlmgr.py` | 9 | PASS |
+| | **Totals** | **381** | | **464** | |
 
 > PASS means the test-definition count meets the scenario count, not that tests passed.
 > Matching uses the same relative directory and feature stem, with an optional
@@ -101,17 +103,13 @@
 
 | Test File | Tests | Note |
 |---|:---:|---|
-| `test_bootup_sequence.py` | 18 | **Missing `.feature` file** |
-| `test_handlers_communications.py` | 10 | **Missing `.feature` file** |
 | `tr69hostif_stbservice_thunder.py` | 36 | **Missing `.feature` file** |
 
 ### 2.4 Orphan Features (feature exists, no test file)
 
 | Feature File | Scenarios | Note |
 |---|:---:|---|
-| `tr69hostif_bootup_sequence.feature` | 18 | **Missing test file** |
 | `tr69hostif_ethernet.feature` | 13 | **Missing test file** |
-| `tr69hostif_handlers_communications.feature` | 21 | **Missing test file** |
 | `tr69hostif_negative_tests.feature` | 26 | **Missing test file** |
 | `tr69hostif_networkmanager_endpoint_thunder_plugin.feature` | 7 | **Missing test file** |
 | `tr69hostif_networkmanager_ssid_thunder_plugin.feature` | 8 | **Missing test file** |
@@ -268,7 +266,7 @@
 |---|:---:|
 | Device info | YES |
 | Device time | YES |
-| Device IP | PARTIAL (4 missing, 1 skipped) |
+| Device IP | PARTIAL (4 fewer test definitions than scenarios; one has a conditional skip) |
 | Processor / process status | YES |
 | Storage service | YES |
 | Ops device mgmt (logging, RPC) | YES |
@@ -303,12 +301,11 @@
 | Feature File | Scenarios | Tests | Missing |
 |---|:---:|:---:|:---:|
 | `tr69hostif_deviceip.feature` | 9 | 5 | **4** |
+| `tr69hostif_handlers_communications.feature` | 21 | 10 | **11** |
 | `tr69hostif_http_server.feature` | 14 | 8 | **6** |
 
 **Orphan tests** (no feature file):
 
-- `test_bootup_sequence.py`
-- `test_handlers_communications.py`
 - `tr69hostif_stbservice_thunder.py`
 
 > Unmatched features are listed in section 2.4; counts alone do not prove behavior coverage.
@@ -335,7 +332,7 @@
 | 5 | Add tests for `tr69hostif_ethernet.feature` (13 scenarios) |
 | 6 | Add tests for `tr69hostif_thunder_plugins.feature` (9 scenarios) |
 | 7 | Add a pytest file and `run_l2.sh` entry for `tr69hostif_secure_debug_state.feature` (6 scenarios) |
-| 8 | Complete missing tests in `tr69hostif_deviceip.py` (4 missing) and un-skip the skipped test |
+| 8 | Complete the 4 missing `tr69hostif_deviceip.py` test definitions and review its conditional skip |
 | 9 | Add `tr69hostif_stbservice_thunder.feature` for the existing 36 tests |
 
 ### Priority 3 — Nice to Have
