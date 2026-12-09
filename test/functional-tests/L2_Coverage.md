@@ -13,10 +13,10 @@
 
 | Metric | Value |
 |---|:---:|
-| Source functions found (lcov) | 899 |
-| Functions hit (lcov) | 16 |
-| Functions not hit (lcov) | 883 |
-| Current functional coverage (lcov) | 1.8% |
+| Source functions found (lcov) | 971 |
+| Functions hit (lcov) | 575 |
+| Functions not hit (lcov) | 396 |
+| Current functional coverage (lcov) | 59.2% |
 | Target L2 functional coverage | ~100% |
 
 > Function counts and hits use lcov FNF/FNH records from matched source files.
@@ -32,7 +32,7 @@
 | Test functions (`test_*`) | 500 |
 | Mapped feature/test pairs | 29 / 36 |
 | Unmatched test files | 1 |
-| Line coverage (lcov) | 1.3% (177 of 14137 lines) |
+| Line coverage (lcov) | 52.1% (7838 of 15056 lines) |
 
 > Function totals are read from lcov rather than inferred from a source-code heuristic.
 > Disabled test functions (skip markers or commented definitions): 0;
@@ -126,30 +126,30 @@
 | `backgroundrun.c` | — | — | no data |
 | `hostif/handlers/src/gtest/handlers_test.cpp` | — | — | no data |
 | `hostif/handlers/src/hostIf_DHCPv4Client_ReqHandler.cpp` | — | — | no data |
-| `hostif/handlers/src/hostIf_DeviceClient_ReqHandler.cpp` | 0.0% (0/409) | 0.0% (0/11) | `░░░░░░░░░░░░░░░░░░░░` |
-| `hostif/handlers/src/hostIf_EthernetClient_ReqHandler.cpp` | 0.0% (0/198) | 0.0% (0/10) | `░░░░░░░░░░░░░░░░░░░░` |
-| `hostif/handlers/src/hostIf_IARM_ReqHandler.cpp` | 0.0% (0/190) | 0.0% (0/17) | `░░░░░░░░░░░░░░░░░░░░` |
-| `hostif/handlers/src/hostIf_IPClient_ReqHandler.cpp` | 0.0% (0/226) | 0.0% (0/13) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/handlers/src/hostIf_DeviceClient_ReqHandler.cpp` | 72.1% (295/409) | 54.5% (6/11) | `██████████████░░░░░░` |
+| `hostif/handlers/src/hostIf_EthernetClient_ReqHandler.cpp` | 59.6% (118/198) | 50.0% (5/10) | `████████████░░░░░░░░` |
+| `hostif/handlers/src/hostIf_IARM_ReqHandler.cpp` | 30.5% (58/190) | 29.4% (5/17) | `██████░░░░░░░░░░░░░░` |
+| `hostif/handlers/src/hostIf_IPClient_ReqHandler.cpp` | 54.4% (123/226) | 53.8% (7/13) | `███████████░░░░░░░░░` |
 | `hostif/handlers/src/hostIf_InterfaceStackClient_ReqHandler.cpp` | — | — | no data |
 | `hostif/handlers/src/hostIf_MoCAClient_ReqHandler.cpp` | — | — | no data |
 | `hostif/handlers/src/hostIf_NotificationHandler.cpp` | 0.0% (0/172) | 0.0% (0/12) | `░░░░░░░░░░░░░░░░░░░░` |
 | `hostif/handlers/src/hostIf_StorageService_ReqHandler.cpp` | — | — | no data |
-| `hostif/handlers/src/hostIf_TimeClient_ReqHandler.cpp` | 0.0% (0/180) | 0.0% (0/9) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/handlers/src/hostIf_TimeClient_ReqHandler.cpp` | 45.0% (81/180) | 33.3% (3/9) | `█████████░░░░░░░░░░░` |
 | `hostif/handlers/src/hostIf_XREClient_ReqHandler.cpp` | 0.0% (0/91) | 0.0% (0/13) | `░░░░░░░░░░░░░░░░░░░░` |
 | `hostif/handlers/src/hostIf_XrdkCentralT2_ReqHandler.cpp` | 0.0% (0/76) | 0.0% (0/7) | `░░░░░░░░░░░░░░░░░░░░` |
-| `hostif/handlers/src/hostIf_dsClient_ReqHandler.cpp` | 0.0% (0/191) | 0.0% (0/9) | `░░░░░░░░░░░░░░░░░░░░` |
-| `hostif/handlers/src/hostIf_jsonReqHandlerThread.cpp` | 0.0% (0/148) | 0.0% (0/16) | `░░░░░░░░░░░░░░░░░░░░` |
-| `hostif/handlers/src/hostIf_msgHandler.cpp` | 0.0% (0/297) | 0.0% (0/11) | `░░░░░░░░░░░░░░░░░░░░` |
-| `hostif/handlers/src/hostIf_rbus_Dml_Provider.cpp` | 0.0% (0/340) | 0.0% (0/9) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/handlers/src/hostIf_dsClient_ReqHandler.cpp` | 37.7% (72/191) | 44.4% (4/9) | `████████░░░░░░░░░░░░` |
+| `hostif/handlers/src/hostIf_jsonReqHandlerThread.cpp` | 10.8% (16/148) | 12.5% (2/16) | `██░░░░░░░░░░░░░░░░░░` |
+| `hostif/handlers/src/hostIf_msgHandler.cpp` | 54.2% (161/297) | 45.5% (5/11) | `███████████░░░░░░░░░` |
+| `hostif/handlers/src/hostIf_rbus_Dml_Provider.cpp` | 68.8% (234/340) | 66.7% (6/9) | `██████████████░░░░░░` |
 | `hostif/handlers/src/hostIf_sysScriptHandler.cpp` | — | — | no data |
-| `hostif/handlers/src/hostIf_updateHandler.cpp` | 0.0% (0/56) | 0.0% (0/6) | `░░░░░░░░░░░░░░░░░░░░` |
-| `hostif/handlers/src/x_rdk_req_handler.cpp` | 0.0% (0/37) | 0.0% (0/7) | `░░░░░░░░░░░░░░░░░░░░` |
-| `hostif/httpserver/src/XrdkCentralComRFCVar.cpp` | 0.0% (0/75) | 0.0% (0/6) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/handlers/src/hostIf_updateHandler.cpp` | 62.5% (35/56) | 66.7% (4/6) | `████████████░░░░░░░░` |
+| `hostif/handlers/src/x_rdk_req_handler.cpp` | 59.5% (22/37) | 42.9% (3/7) | `████████████░░░░░░░░` |
+| `hostif/httpserver/src/XrdkCentralComRFCVar.cpp` | 88.0% (66/75) | 100.0% (6/6) | `██████████████████░░` |
 | `hostif/httpserver/src/gtest/gtest_httpserver.cpp` | — | — | no data |
-| `hostif/httpserver/src/http_server.cpp` | 0.0% (0/138) | 0.0% (0/3) | `░░░░░░░░░░░░░░░░░░░░` |
-| `hostif/httpserver/src/request_handler.cpp` | 0.0% (0/449) | 0.0% (0/12) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/httpserver/src/http_server.cpp` | 77.5% (107/138) | 66.7% (2/3) | `████████████████░░░░` |
+| `hostif/httpserver/src/request_handler.cpp` | 64.1% (288/449) | 100.0% (12/12) | `█████████████░░░░░░░` |
 | `hostif/parodusClient/gtest/dm_test.cpp` | — | — | no data |
-| `hostif/parodusClient/pal/libpd.cpp` | 27.8% (57/205) | 55.6% (5/9) | `██████░░░░░░░░░░░░░░` |
+| `hostif/parodusClient/pal/libpd.cpp` | 24.9% (51/205) | 44.4% (4/9) | `█████░░░░░░░░░░░░░░░` |
 | `hostif/parodusClient/pal/mock-parodus/parodus.cpp` | — | — | no data |
 | `hostif/parodusClient/pal/webpa_adapter.cpp` | 1.3% (3/233) | 12.5% (1/8) | `░░░░░░░░░░░░░░░░░░░░` |
 | `hostif/parodusClient/pal/webpa_attribute.cpp` | 0.0% (0/85) | 0.0% (0/6) | `░░░░░░░░░░░░░░░░░░░░` |
@@ -157,54 +157,54 @@
 | `hostif/parodusClient/pal/webpa_parameter.cpp` | 25.9% (112/432) | 60.0% (9/15) | `█████░░░░░░░░░░░░░░░` |
 | `hostif/parodusClient/startParodus/startParodus.cpp` | 0.0% (0/258) | 0.0% (0/6) | `░░░░░░░░░░░░░░░░░░░░` |
 | `hostif/parodusClient/startParodus/startParodus_spport.cpp` | — | — | no data |
-| `hostif/parodusClient/waldb/waldb.cpp` | 0.0% (0/514) | 0.0% (0/22) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/parodusClient/waldb/waldb.cpp` | 80.9% (416/514) | 95.5% (21/22) | `████████████████░░░░` |
 | `hostif/profiles/DHCPv4/Device_DHCPv4_Client.cpp` | — | — | no data |
 | `hostif/profiles/DHCPv4/gtest/gtest_dhcpv4.cpp` | — | — | no data |
 | `hostif/profiles/Device/gtest/gtest_device.cpp` | — | — | no data |
-| `hostif/profiles/Device/x_rdk_profile.cpp` | 0.0% (0/116) | 0.0% (0/9) | `░░░░░░░░░░░░░░░░░░░░` |
-| `hostif/profiles/DeviceInfo/Device_DeviceInfo.cpp` | 0.0% (0/2904) | 0.0% (0/155) | `░░░░░░░░░░░░░░░░░░░░` |
-| `hostif/profiles/DeviceInfo/Device_DeviceInfo_ProcessStatus.cpp` | 0.0% (0/99) | 0.0% (0/10) | `░░░░░░░░░░░░░░░░░░░░` |
-| `hostif/profiles/DeviceInfo/Device_DeviceInfo_ProcessStatus_Process.cpp` | 0.0% (0/252) | 0.0% (0/18) | `░░░░░░░░░░░░░░░░░░░░` |
-| `hostif/profiles/DeviceInfo/Device_DeviceInfo_Processor.cpp` | 0.0% (0/71) | 0.0% (0/9) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/Device/x_rdk_profile.cpp` | 56.9% (66/116) | 88.9% (8/9) | `███████████░░░░░░░░░` |
+| `hostif/profiles/DeviceInfo/Device_DeviceInfo.cpp` | 51.0% (1482/2904) | 77.4% (120/155) | `██████████░░░░░░░░░░` |
+| `hostif/profiles/DeviceInfo/Device_DeviceInfo_ProcessStatus.cpp` | 61.6% (61/99) | 50.0% (5/10) | `████████████░░░░░░░░` |
+| `hostif/profiles/DeviceInfo/Device_DeviceInfo_ProcessStatus_Process.cpp` | 71.4% (180/252) | 77.8% (14/18) | `██████████████░░░░░░` |
+| `hostif/profiles/DeviceInfo/Device_DeviceInfo_Processor.cpp` | 52.1% (37/71) | 44.4% (4/9) | `██████████░░░░░░░░░░` |
 | `hostif/profiles/DeviceInfo/XrdkBlueTooth.cpp` | — | — | no data |
-| `hostif/profiles/DeviceInfo/XrdkCentralComBSStore.cpp` | 0.0% (0/463) | 0.0% (0/20) | `░░░░░░░░░░░░░░░░░░░░` |
-| `hostif/profiles/DeviceInfo/XrdkCentralComBSStoreJournal.cpp` | 0.0% (0/252) | 0.0% (0/17) | `░░░░░░░░░░░░░░░░░░░░` |
-| `hostif/profiles/DeviceInfo/XrdkCentralComRFC.cpp` | 0.0% (0/48) | 0.0% (0/7) | `░░░░░░░░░░░░░░░░░░░░` |
-| `hostif/profiles/DeviceInfo/XrdkCentralComRFCStore.cpp` | 0.0% (0/304) | 0.0% (0/15) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/DeviceInfo/XrdkCentralComBSStore.cpp` | 51.2% (237/463) | 70.0% (14/20) | `██████████░░░░░░░░░░` |
+| `hostif/profiles/DeviceInfo/XrdkCentralComBSStoreJournal.cpp` | 54.4% (137/252) | 58.8% (10/17) | `███████████░░░░░░░░░` |
+| `hostif/profiles/DeviceInfo/XrdkCentralComRFC.cpp` | 52.1% (25/48) | 42.9% (3/7) | `██████████░░░░░░░░░░` |
+| `hostif/profiles/DeviceInfo/XrdkCentralComRFCStore.cpp` | 62.8% (191/304) | 86.7% (13/15) | `█████████████░░░░░░░` |
 | `hostif/profiles/DeviceInfo/gtest/gtest_main.cpp` | — | — | no data |
-| `hostif/profiles/Ethernet/Device_Ethernet_Interface.cpp` | 0.0% (0/324) | 0.0% (0/27) | `░░░░░░░░░░░░░░░░░░░░` |
-| `hostif/profiles/Ethernet/Device_Ethernet_Interface_Stats.cpp` | 0.0% (0/316) | 0.0% (0/25) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/Ethernet/Device_Ethernet_Interface.cpp` | 76.9% (249/324) | 77.8% (21/27) | `███████████████░░░░░` |
+| `hostif/profiles/Ethernet/Device_Ethernet_Interface_Stats.cpp` | 76.6% (242/316) | 76.0% (19/25) | `███████████████░░░░░` |
 | `hostif/profiles/Ethernet/gtest/gtest_ethernet.cpp` | — | — | no data |
-| `hostif/profiles/IP/Device_IP.cpp` | 0.0% (0/279) | 0.0% (0/26) | `░░░░░░░░░░░░░░░░░░░░` |
-| `hostif/profiles/IP/Device_IP_ActivePort.cpp` | 0.0% (0/174) | 0.0% (0/14) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/IP/Device_IP.cpp` | 41.2% (115/279) | 50.0% (13/26) | `████████░░░░░░░░░░░░` |
+| `hostif/profiles/IP/Device_IP_ActivePort.cpp` | 75.9% (132/174) | 64.3% (9/14) | `███████████████░░░░░` |
 | `hostif/profiles/IP/Device_IP_Diagnostics_IPPing.cpp` | 0.0% (0/41) | 0.0% (0/4) | `░░░░░░░░░░░░░░░░░░░░` |
 | `hostif/profiles/IP/Device_IP_Diagnostics_SpeedTest.cpp` | — | — | no data |
-| `hostif/profiles/IP/Device_IP_Interface.cpp` | 0.0% (0/439) | 0.0% (0/48) | `░░░░░░░░░░░░░░░░░░░░` |
-| `hostif/profiles/IP/Device_IP_Interface_IPv4Address.cpp` | 0.0% (0/255) | 0.0% (0/24) | `░░░░░░░░░░░░░░░░░░░░` |
-| `hostif/profiles/IP/Device_IP_Interface_IPv6Address.cpp` | 0.0% (0/789) | 0.0% (0/62) | `░░░░░░░░░░░░░░░░░░░░` |
-| `hostif/profiles/IP/Device_IP_Interface_Stats.cpp` | 0.0% (0/288) | 0.0% (0/25) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/IP/Device_IP_Interface.cpp` | 63.1% (277/439) | 62.5% (30/48) | `█████████████░░░░░░░` |
+| `hostif/profiles/IP/Device_IP_Interface_IPv4Address.cpp` | 69.8% (178/255) | 66.7% (16/24) | `██████████████░░░░░░` |
+| `hostif/profiles/IP/Device_IP_Interface_IPv6Address.cpp` | 42.0% (331/789) | 43.5% (27/62) | `████████░░░░░░░░░░░░` |
+| `hostif/profiles/IP/Device_IP_Interface_Stats.cpp` | 83.3% (240/288) | 80.0% (20/25) | `█████████████████░░░` |
 | `hostif/profiles/InterfaceStack/Device_InterfaceStack.cpp` | — | — | no data |
 | `hostif/profiles/STBService/Capabilities.cpp` | — | — | no data |
-| `hostif/profiles/STBService/Capabilities_Thunder.cpp` | 0.0% (0/256) | 0.0% (0/12) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/STBService/Capabilities_Thunder.cpp` | 58.2% (149/256) | 83.3% (10/12) | `████████████░░░░░░░░` |
 | `hostif/profiles/STBService/Components_AudioOutput.cpp` | — | — | no data |
-| `hostif/profiles/STBService/Components_AudioOutput_Thunder.cpp` | 0.0% (0/275) | 0.0% (0/23) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/STBService/Components_AudioOutput_Thunder.cpp` | 58.2% (160/275) | 56.5% (13/23) | `████████████░░░░░░░░` |
 | `hostif/profiles/STBService/Components_DisplayDevice.cpp` | — | — | no data |
-| `hostif/profiles/STBService/Components_DisplayDevice_Thunder.cpp` | 0.0% (0/145) | 0.0% (0/9) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/STBService/Components_DisplayDevice_Thunder.cpp` | 81.4% (118/145) | 77.8% (7/9) | `████████████████░░░░` |
 | `hostif/profiles/STBService/Components_HDMI.cpp` | — | — | no data |
-| `hostif/profiles/STBService/Components_HDMI_Thunder.cpp` | 0.0% (0/189) | 0.0% (0/18) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/STBService/Components_HDMI_Thunder.cpp` | 24.9% (47/189) | 33.3% (6/18) | `█████░░░░░░░░░░░░░░░` |
 | `hostif/profiles/STBService/Components_SPDIF.cpp` | — | — | no data |
 | `hostif/profiles/STBService/Components_SPDIF_Thunder.cpp` | 0.0% (0/112) | 0.0% (0/13) | `░░░░░░░░░░░░░░░░░░░░` |
 | `hostif/profiles/STBService/Components_VideoDecoder.cpp` | — | — | no data |
-| `hostif/profiles/STBService/Components_VideoDecoder_Thunder.cpp` | 0.0% (0/127) | 0.0% (0/14) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/STBService/Components_VideoDecoder_Thunder.cpp` | 59.8% (76/127) | 42.9% (6/14) | `████████████░░░░░░░░` |
 | `hostif/profiles/STBService/Components_VideoOutput.cpp` | — | — | no data |
-| `hostif/profiles/STBService/Components_VideoOutput_Thunder.cpp` | 0.0% (0/183) | 0.0% (0/18) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/STBService/Components_VideoOutput_Thunder.cpp` | 73.8% (135/183) | 55.6% (10/18) | `███████████████░░░░░` |
 | `hostif/profiles/STBService/Components_XrdkEMMC.cpp` | — | — | no data |
 | `hostif/profiles/STBService/Components_XrdkSDCard.cpp` | — | — | no data |
 | `hostif/profiles/STBService/gtest/gtest_stbservice_thunder.cpp` | — | — | no data |
 | `hostif/profiles/STBService/gtest/thunder_plugin_stub.cpp` | — | — | no data |
 | `hostif/profiles/StorageService/Service_Storage.cpp` | — | — | no data |
 | `hostif/profiles/StorageService/Service_Storage_PhyMedium.cpp` | — | — | no data |
-| `hostif/profiles/Time/Device_Time.cpp` | 0.0% (0/318) | 0.0% (0/36) | `░░░░░░░░░░░░░░░░░░░░` |
+| `hostif/profiles/Time/Device_Time.cpp` | 61.9% (197/318) | 50.0% (18/36) | `████████████░░░░░░░░` |
 | `hostif/profiles/Time/gtest/gtest_time.cpp` | — | — | no data |
 | `hostif/profiles/moca/Device_MoCA_Interface.cpp` | — | — | no data |
 | `hostif/profiles/moca/Device_MoCA_Interface_AssociatedDevice.cpp` | — | — | no data |
@@ -212,10 +212,10 @@
 | `hostif/profiles/moca/Device_MoCA_Interface_QoS_FlowStats.cpp` | — | — | no data |
 | `hostif/profiles/moca/Device_MoCA_Interface_Stats.cpp` | — | — | no data |
 | `hostif/profiles/moca/Device_MoCA_Interface_X_RDKCENTRAL_COM_MeshTable.cpp` | — | — | no data |
-| `hostif/src/IniFile.cpp` | — | — | no data |
+| `hostif/src/IniFile.cpp` | 81.4% (35/43) | 83.3% (5/6) | `████████████████░░░░` |
 | `hostif/src/gtest/gtest_src.cpp` | — | — | no data |
-| `hostif/src/hostIf_main.cpp` | — | — | no data |
-| `hostif/src/hostIf_utils.cpp` | — | — | no data |
+| `hostif/src/hostIf_main.cpp` | 52.0% (143/275) | 60.0% (6/10) | `██████████░░░░░░░░░░` |
+| `hostif/src/hostIf_utils.cpp` | 55.7% (335/601) | 75.0% (42/56) | `███████████░░░░░░░░░` |
 | `unittest/stubs/dm_stubs.cpp` | — | — | no data |
 | `unittest/stubs/ds/libprocps.cpp` | — | — | no data |
 | `unittest/stubs/file_writer.cpp` | — | — | no data |
