@@ -1581,13 +1581,17 @@ TEST(handlersTest, IPClientReqHandler_getIPIfcIDsMatchesSysfs) {
     std::sort(expected.begin(), expected.end());
     ASSERT_FALSE(expected.empty());
 
-    unsigned int ifindexes[256];
+    const size_t capacity = 256; // MAX_IFCS in hostIf_IPClient_ReqHandler.cpp
+    unsigned int ifindexes[capacity];
     memset(ifindexes, 0xff, sizeof(ifindexes));
     getIPIfcIDs(ifindexes);
-    for (size_t i = 0; i < expected.size(); i++) {
+    const size_t count = std::min(expected.size(), capacity);
+    for (size_t i = 0; i < count; i++) {
         EXPECT_EQ(ifindexes[i], expected[i].second) << expected[i].first;
     }
-    EXPECT_EQ(ifindexes[expected.size()], 0u);
+    for (size_t i = count; i < capacity; i++) {
+        EXPECT_EQ(ifindexes[i], 0u) << "entry " << i;
+    }
 }
 
 TEST(handlersTest, IPClientReqHandler_handleSetMsg) {
