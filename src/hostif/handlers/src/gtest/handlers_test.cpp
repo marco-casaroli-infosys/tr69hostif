@@ -1571,7 +1571,10 @@ TEST(handlersTest, IPClientReqHandler_getIPIfcIDsMatchesSysfs) {
             continue;
         std::string path = std::string("/sys/class/net/") + entry->d_name + "/ifindex";
         FILE *fp = fopen(path.c_str(), "r");
-        ASSERT_NE(fp, nullptr) << path;
+        if (fp == nullptr) {
+            ADD_FAILURE() << "cannot open " << path;
+            continue;
+        }
         unsigned int index = 0;
         EXPECT_EQ(fscanf(fp, "%u", &index), 1) << path;
         fclose(fp);
