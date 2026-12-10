@@ -20,6 +20,10 @@
 #include <iostream>
 #include <cstdio>
 #include <cerrno>
+#include <string>
+#include <vector>
+#include <algorithm>
+#include <dirent.h>
 #include <sys/types.h>
 #include <sys/stat.h>
 #include "dm_stubs.h"
@@ -1551,6 +1555,39 @@ TEST(handlersTest, IPClientReqHandler_handleGetMsg) {
        cout << "msgData.paramValue = " <<  param.paramValue <<std::endl;
        EXPECT_EQ(ret, OK);
     }
+}
+
+void getIPIfcIDs(unsigned int *ifindexes);
+
+/* getIPIfcIDs() must return the index of every interface in /sys/class/net, in the
+ * name order of "ls /sys/class/net", and zeros after the last one. */
+TEST(handlersTest, IPClientReqHandler_getIPIfcIDsMatchesSysfs) {
+    std::vector<std::pair<std::string, unsigned int>> expected;
+    DIR *dir = opendir("/sys/class/net");
+    ASSERT_NE(dir, nullptr);
+    struct dirent *entry;
+    while ((entry = readdir(dir)) != nullptr) {
+        if (entry->d_name[0] == '.')
+            continue;
+        std::string path = std::string("/sys/class/net/") + entry->d_name + "/ifindex";
+        FILE *fp = fopen(path.c_str(), "r");
+        ASSERT_NE(fp, nullptr) << path;
+        unsigned int index = 0;
+        EXPECT_EQ(fscanf(fp, "%u", &index), 1) << path;
+        fclose(fp);
+        expected.emplace_back(entry->d_name, index);
+    }
+    closedir(dir);
+    std::sort(expected.begin(), expected.end());
+    ASSERT_FALSE(expected.empty());
+
+    unsigned int ifindexes[256];
+    memset(ifindexes, 0xff, sizeof(ifindexes));
+    getIPIfcIDs(ifindexes);
+    for (size_t i = 0; i < expected.size(); i++) {
+        EXPECT_EQ(ifindexes[i], expected[i].second) << expected[i].first;
+    }
+    EXPECT_EQ(ifindexes[expected.size()], 0u);
 }
 
 TEST(handlersTest, IPClientReqHandler_handleSetMsg) {
