@@ -35,7 +35,8 @@
 #include <string.h>
 #include <algorithm>
 #include <vector>
-#include <errno.h>
+#include <cerrno>
+#include <cstring>
 #include <net/if.h>
 #include "Device_InterfaceStack.h"
 #include "Device_IP.h"
@@ -848,7 +849,8 @@ void getIPInterfaceIDs(int *ifindexes) {
     memset(ifindexes, 0, MAX_IFCS * sizeof(*ifindexes));
     struct if_nameindex *if_list = if_nameindex();
     if (!if_list) {
-      RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"%s:%d if_nameindex failed: %s\n", __FILE__, __LINE__, strerror(errno));
+      int err = errno;
+      RDK_LOG(RDK_LOG_ERROR,LOG_TR69HOSTIF,"%s:%d if_nameindex failed: %s\n", __FILE__, __LINE__, strerror(err));
       return;
     }
 
@@ -861,8 +863,10 @@ void getIPInterfaceIDs(int *ifindexes) {
     std::sort(ifcs.begin(), ifcs.end());
     int count = 0;
     for (const auto &ifc : ifcs) {
-        if (count == MAX_IFCS)
+        if (count == MAX_IFCS) {
+            RDK_LOG(RDK_LOG_WARN,LOG_TR69HOSTIF,"%s:%d more than %d interfaces, the others are left out\n", __FILE__, __LINE__, MAX_IFCS);
             break;
+        }
         ifindexes[count++] = ifc.second;
     }
 }
